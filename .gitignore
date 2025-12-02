@@ -1,0 +1,10 @@
+# Entorno Virtual
+.venv/
+venv/
+
+# Base de datos de Django
+db.sqlite3
+
+# Archivos de Python ignorados
+*.pyc
+__pycache__/

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Nueva Inscripción</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Inscribir</button>
+    <a href="{% url 'academics:inscripcion_list' %}" class="btn btn-secondary">Volver</a>
+  </form>
+{% endblock %}

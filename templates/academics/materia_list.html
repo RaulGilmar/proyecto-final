@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Materias</h1>
+  {% if user.is_staff %}
+    <a href="{% url 'academics:materia_create' %}" class="btn btn-primary mb-2">Nueva Materia</a>
+  {% endif %}
+  <table class="table">
+    <thead><tr><th>Código</th><th>Nombre</th><th>Carrera</th><th>Cupo</th><th>Disp.</th><th></th></tr></thead>
+    <tbody>
+      {% for m in materias %}
+        <tr>
+          <td>{{ m.codigo }}</td>
+          <td>{{ m.nombre }}</td>
+          <td>{{ m.carrera }}</td>
+          <td>{{ m.cupo }}</td>
+          <td>{{ m.plazas_disponibles }}</td>
+          <td>
+            {% if user.is_staff %}
+              <a href="{% url 'academics:materia_update' m.pk %}" class="btn btn-sm btn-warning">Editar</a>
+              <a href="{% url 'academics:materia_delete' m.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">No hay materias</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
